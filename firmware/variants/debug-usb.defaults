@@ -1,0 +1,4 @@
+# Added to a variant to see the log and panics on the native USB port, where
+# a board has no UART0 to listen on (the ATOMS3, the XIAO). The setup shell
+# shares the port with them.
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y

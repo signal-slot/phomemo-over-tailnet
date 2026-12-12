@@ -1,0 +1,51 @@
+[package]
+name = "phomemo-over-tailnet-firmware"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "ESP32-S3 firmware: joins a tailnet by itself and prints on a Phomemo M02S over Bluetooth LE"
+rust-version = "1.77"
+
+[[bin]]
+name = "phomemo-over-tailnet-firmware"
+harness = false
+
+[profile.release]
+opt-level = "s"
+debug = true
+
+[profile.dev]
+opt-level = "z"
+debug = true
+
+[features]
+default = []
+# The Seeed Studio XIAO ESP32S3 (8 MB flash, 8 MB PSRAM): its Wi-Fi transmit
+# power is limited. Build with variants/xiao-s3.defaults.
+board-xiao-s3 = []
+# The M5Stack ATOMS3 and ATOMS3 Lite (ESP32-S3FN8: 8 MB flash, no PSRAM).
+# Build with variants/atoms3.defaults.
+board-atoms3 = ["tailnet/small-ram"]
+
+[dependencies]
+esp-idf-svc = { version = "0.53", features = ["std", "alloc", "binstart", "critical-section"] }
+esp-idf-sys = "0.38"
+esp-idf-hal = "0.47"
+# The Tailscale node, the setup shell and the ESP32 platform under them
+# (tailnet-rs).
+tailnet = { version = "0.1", features = ["esp"] }
+phomemo-core = { path = "../crates/phomemo-core" }
+log = "0.4"
+anyhow = "1"
+
+[build-dependencies]
+embuild = "0.33"
+
+[package.metadata.esp-idf-sys]
+esp_idf_tools_install_dir = "workspace"
+# Default variant; override with ESP_IDF_SDKCONFIG_DEFAULTS.
+esp_idf_sdkconfig_defaults = ["sdkconfig.defaults", "variants/n8r2.defaults"]
+# The C side of `ble`: the printer's connection on NimBLE.
+extra_components = [
+  { component_dirs = ["components"] },
+]

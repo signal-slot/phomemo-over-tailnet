@@ -1,0 +1,9 @@
+[package]
+name = "phomemo-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "What a Phomemo M02S is sent, and the commands of the print service; no_std"
+
+[dependencies]
+serde_json = { version = "1", default-features = false, features = ["alloc"] }

@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = ["crates/phomemo-core"]
+# The firmwares target microcontrollers and carry their own .cargo/config;
+# each is built from its own directory.
+exclude = ["firmware", "firmware-pico"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"

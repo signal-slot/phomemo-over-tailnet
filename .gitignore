@@ -1,0 +1,6 @@
+target/
+__pycache__/
+.embuild
+firmware/dist/
+firmware/sdkconfig
+firmware/sdkconfig.old

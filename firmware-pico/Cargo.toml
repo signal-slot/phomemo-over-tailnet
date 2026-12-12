@@ -1,0 +1,61 @@
+[package]
+name = "phomemo-over-tailnet-firmware"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "Raspberry Pi Pico 2 W firmware: joins a tailnet by itself and prints on a Phomemo M02S over Bluetooth LE"
+
+[dependencies]
+# The Tailscale node and the setup shell (tailnet-rs), without std.
+tailnet = { version = "0.1", default-features = false, features = ["small-ram"] }
+phomemo-core = { path = "../crates/phomemo-core" }
+
+# The executor comes from embassy-rp (its `executor-thread` feature).
+embassy-executor = "0.10"
+embassy-rp = { version = "0.10", features = ["rp235xa", "rt", "time-driver", "critical-section-impl", "binary-info", "unstable-pac", "executor-thread"] }
+embassy-time = "0.5"
+# proto-ipv6: tailnet turns on IPv6 in the smoltcp the two share, and
+# embassy-net does not build with it on unless it knows.
+embassy-net = { version = "0.9", features = ["tcp", "udp", "dns", "dhcpv4", "medium-ethernet", "proto-ipv4", "proto-ipv6", "log", "alloc"] }
+embassy-sync = "0.8"
+embassy-futures = "0.1"
+embassy-usb = "0.6"
+embedded-io-async = "0.7"
+cyw43 = { version = "0.7", features = ["log", "bluetooth"] }
+# The Bluetooth LE host over the chip's HCI: the central that connects to
+# the printer and writes to its characteristic.
+trouble-host = { version = "0.6", default-features = false, features = ["central", "gatt", "scan", "log", "default-packet-pool", "default-packet-pool-mtu-251"] }
+bt-hci = "0.8"
+cyw43-pio = "0.10"
+
+cortex-m = { version = "0.7", features = ["inline-asm"] }
+cortex-m-rt = "0.7"
+critical-section = "1"
+embedded-alloc = "0.7"
+static_cell = "2"
+portable-atomic = { version = "1", features = ["critical-section"] }
+log = "0.4"
+# tailnet draws its keys and nonces from getrandom; src/rng.rs feeds it from
+# the RP2350's TRNG.
+getrandom = { version = "0.2", features = ["custom"] }
+# The TLS provider draws from getrandom 0.4 (its custom backend is selected
+# in .cargo/config.toml); src/rng.rs feeds both.
+getrandom04 = { package = "getrandom", version = "0.4" }
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+
+# TLS (the control server's /key is HTTPS only): rustls without std, with
+# RustCrypto's pure-Rust algorithms and Mozilla's root certificates.
+rustls = { version = "0.23", default-features = false }
+rustls-rustcrypto = { version = "0.1.0-pre.0", default-features = false, features = ["alloc", "zeroize"] }
+webpki-roots = "1"
+
+[profile.release]
+debug = 2
+lto = true
+opt-level = "s"
+codegen-units = 1
+
+[profile.dev]
+opt-level = "s"
