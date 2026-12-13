@@ -1,6 +1,6 @@
 # The font
 
-`font24.bin` is made by `tools/mkfont.py` from three bitmap fonts of the X
+`font24.bin` is made by `phomemo mkfont` (`crates/phomemo-cli`) from three bitmap fonts of the X
 Window System, taken unchanged from the X.Org releases `font-jis-misc-1.0.4`
 and `font-sony-misc-1.0.4` (https://www.x.org/releases/individual/font/):
 

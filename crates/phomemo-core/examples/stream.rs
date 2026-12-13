@@ -1,6 +1,6 @@
 //! Writes the stream that prints a text to standard output, as the
 //! firmware would send it: `cargo run --example stream -- 2 'text' > job.bin`
-//! (`tools/probe.py ADDRESS --file job.bin` sends it from a PC).
+//! (`phomemo probe ADDRESS --file job.bin` sends it from a PC).
 
 use phomemo_core::command::Command;
 use std::io::Write;

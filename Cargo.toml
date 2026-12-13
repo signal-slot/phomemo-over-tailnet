@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/phomemo-core"]
+members = ["crates/phomemo-core", "crates/phomemo-cli"]
 # The firmwares target microcontrollers and carry their own .cargo/config;
 # each is built from its own directory.
 exclude = ["firmware", "firmware-pico"]

@@ -9,7 +9,7 @@ Remote PC ──Tailscale / TCP──▶ board ──Bluetooth LE──▶ Phome
 
 ## Status
 
-- The printer's protocol was checked against a real M02S on 2026-12-12, from a PC (`tools/probe.py`): the GATT, the raster format, the width and the bit order.
+- The printer's protocol was checked against a real M02S on 2026-12-12, from a PC (`phomemo probe`, then written in Python): the GATT, the raster format, the width and the bit order.
 - `crates/phomemo-core` (what is sent, the font, the line protocol, the MCP server) is tested on a PC.
 - `firmware` (ESP32-S3) runs on a YD-ESP32-S3 with an N8R2 module (8 MB flash, 2 MB PSRAM) since 2026-12-13: Wi-Fi, a tailnet of 84 peers and Bluetooth. About 1.7 MB of RAM stays free.
 - Through that board, over the tailnet, the printer took and reported as printed: text through the line service (sizes 1, 2 and 4, and one job of 295 KB, about 50 cm of paper), `print_text` and `print_image` through MCP, and a picture through port 9100. The first of these was looked at on paper; the others are known by the printer's word, with paper over its sensor.
@@ -35,7 +35,8 @@ ok
 $ echo status | nc -N phomemo 35930
 ready
 ok
-$ tools/print.py phomemo picture.png
+$ phomemo print phomemo picture.png
+$ phomemo label phomemo 📟 serial-am62p serial-pi5
 ```
 
 `help` lists the commands (`print`, `size`, `feed`, `status`).
@@ -76,9 +77,7 @@ Not known yet: how much it buffers (the longest job tried was 21 KB), and what e
 | `crates/phomemo-core` | The printer's stream, the font, text layout, PBM, the line protocol and the MCP server; `no_std` with `alloc`. |
 | `firmware` | The ESP32-S3 firmware (esp-idf-svc); Bluetooth is NimBLE as a central (`components/phomemo_bt`). |
 | `firmware-pico` | The Pico 2 W firmware (embassy-rp, cyw43, trouble-host). |
-| `tools/probe.py` | Talks to the printer from a Linux PC (ATT over an L2CAP socket): lists the GATT, prints a test pattern. |
-| `tools/print.py` | Prints a picture, or text in any font, through port 9100. |
-| `tools/mkfont.py` | Makes the font file from X11 bitmap fonts. |
+| `crates/phomemo-cli` | `phomemo`, the PC's side: `print` (a picture, or a text in any font) and `label` (an emoji and a name) through port 9100, `probe` (talks to the printer itself from a Linux PC, ATT over an L2CAP socket: lists the GATT, prints a test pattern, sends a file) and `mkfont` (makes the font file from X11 bitmap fonts). `cargo install --path crates/phomemo-cli`. |
 
 ## Build
 

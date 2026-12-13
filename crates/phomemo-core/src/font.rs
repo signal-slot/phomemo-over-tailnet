@@ -1,6 +1,6 @@
 //! The built-in font: 12 x 24 dots for ISO 8859-1 and the half-width
 //! katakana, 24 x 24 for JIS X 0208 (see `font/README.md` for where the
-//! glyphs come from and `tools/mkfont.py` for the file's layout).
+//! glyphs come from and `phomemo mkfont` for the file's layout).
 
 static DATA: &[u8] = include_bytes!("../font/font24.bin");
 

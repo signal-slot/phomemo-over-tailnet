@@ -22,7 +22,7 @@ pub const ROW: usize = WIDTH / 8;
 /// Rows of one band at most.
 pub const BAND: usize = 255;
 
-const START: &[u8] = &[0x1b, 0x40, 0x1b, 0x61, 0x00, 0x1f, 0x11, 0x02, 0x04];
+pub const START: &[u8] = &[0x1b, 0x40, 0x1b, 0x61, 0x00, 0x1f, 0x11, 0x02, 0x04];
 
 /// Feeds `lines` text lines (of the printer's own line height).
 pub fn feed(lines: u8) -> Vec<u8> {
@@ -167,7 +167,7 @@ mod tests {
 
     #[test]
     fn a_picture_is_the_stream_that_printed() {
-        // What tools/probe.py sent to the real printer, but for the
+        // What the probe sent to the real printer, but for the
         // justification (it centred, which changes nothing at full width).
         let mut bitmap = Bitmap::new();
         for _ in 0..300 {
