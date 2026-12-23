@@ -93,7 +93,7 @@ cargo build --release
 picotool load -u -v -x -t elf target/thumbv8m.main-none-eabihf/release/phomemo-over-tailnet-firmware
 ```
 
-The variants are the YD-ESP32-S3's modules (`n8r2`, `n16r8`) and the XIAO ESP32S3 (`xiao-s3`, with `--features board-xiao-s3`; not tried here).
+The variants are the YD-ESP32-S3's modules (`n8r2`, `n16r8`) and the XIAO ESP32S3 (`xiao-s3`, with `--features board-xiao-s3`; it joined the tailnet and printed).
 The ATOMS3 variant (`atoms3`, `--features board-atoms3`) is built with `RUSTFLAGS="--cfg espidf_time64"`, which drops `-s32c1i` from `.cargo/config.toml`: that flag is for a heap in PSRAM, and without PSRAM ESP-IDF does not supply the atomic helpers it needs.
 Add `variants/debug-usb.defaults` to see the log and panics on the USB port.
 ESP-IDF is fetched into `firmware/.embuild/` on the first build (several gigabytes); a symbolic link to the `.embuild` of another ESP-IDF v5.5.5 project saves that.
